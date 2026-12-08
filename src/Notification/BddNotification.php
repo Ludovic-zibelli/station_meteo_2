@@ -80,7 +80,7 @@ class BddNotification
         //$stationMeteo = $dataRepo[0]->getStationMeteos();
         //dd($stationMeteo);
         $station->setDateHeure($dataRepo[0]->getDateHeure());
-        $station->setTemperature($dataRepo[0]->getTempbmp280());
+        $station->setTemperature($dataRepo[0]->getTempdh22());
         $station->setHumiditer($dataRepo[0]->getHumidite());
         $station->setPression($dataRepo[0]->getPression());
         $station->setLumiere($dataRepo[0]->getLumiere());
@@ -198,7 +198,7 @@ class BddNotification
 
         // 4) Récupérer les valeurs courantes venant de StationDirect
         //    (les champs existent tels quels dans ta classe StationDirect)
-        $temp    = $last->getTempbmp280();
+        $temp    = $last->getTempdh22();
         $humi    = $last->getHumidite();
         $pres    = $last->getPression();
         $lumi    = $last->getLumiere();
