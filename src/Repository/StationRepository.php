@@ -125,6 +125,50 @@ class StationRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+
+    /**
+     * Récupère les mesures météo d'une station.
+     *
+     * @param int $stationId
+     * @param int $limit
+     * @param \DateTimeInterface|null $dateDebut
+     * @param \DateTimeInterface|null $dateFin
+     *
+     * @return Station[]
+     */
+    public function findHistorique(
+        int $stationId,
+        int $limit = 50,
+        ?\DateTimeInterface $dateDebut = null,
+        ?\DateTimeInterface $dateFin = null
+    ): array {
+
+        $qb = $this->createQueryBuilder('s')
+            ->andWhere('s.stationMeteos = :stationId')
+            ->setParameter('stationId', $stationId)
+            ->andWhere('s.date_heure <= :maintenant')
+            ->setParameter('maintenant', new \DateTimeImmutable());
+
+        // Filtrer à partir d'une date
+        if ($dateDebut !== null) {
+            $qb->andWhere('s.date_heure >= :dateDebut')
+            ->setParameter('dateDebut', $dateDebut);
+        }
+
+        // Filtrer jusqu'à une date
+        if ($dateFin !== null) {
+            $qb->andWhere('s.date_heure <= :dateFin')
+            ->setParameter('dateFin', $dateFin);
+        }
+
+        return $qb
+            ->orderBy('s.date_heure', 'DESC')
+            ->addOrderBy('s.id', 'DESC')
+            ->setMaxResults(max(1, min($limit, 500)))
+            ->getQuery()
+            ->getResult();
+    }
     /*
     public function findOneBySomeField($value): ?Station
     {

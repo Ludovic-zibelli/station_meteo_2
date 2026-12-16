@@ -7,10 +7,12 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use ApiPlatform\Core\Annotation\ApiResource;
 use ApiPlatform\Core\Annotation\ApiProperty;
+use ApiPlatform\Core\Annotation\ApiFilter;
+
 
 /**
  * @ORM\Entity(repositoryClass="App\Repository\StationRepository")
- *  * @ApiResource(
+ * @ApiResource(
  *     collectionOperations={
  *         "get"={
  *             "method"="GET",
@@ -252,4 +254,12 @@ class Station
 
         return $this;
     }
+
+    public function getStationId(): ?int
+    {
+        return $this->stationMeteos !== null
+            ? $this->stationMeteos->getId()
+            : null;
+    }
+
 }
